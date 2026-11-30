@@ -1,16 +1,20 @@
-import os
 from fastapi import FastAPI
-from dotenv import load_dotenv
-from supabase import create_client, Client
-
-# Load variables from .env
-load_dotenv()
-
-url: str = os.environ.get("SUPABASE_URL")
-key: str = os.environ.get("SUPABASE_SERVICE_KEY")
-supabase: Client = create_client(url, key)
+from fastapi.middleware.cors import CORSMiddleware
+from database import supabase
 
 app = FastAPI(title="PLOTS Backend API")
+
+# Allow your React frontend to talk to FastAPI
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",  # Vite default
+        "http://localhost:3000",  # Create React App default
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 @app.get("/")
 def health_check():
@@ -18,6 +22,5 @@ def health_check():
 
 @app.get("/test-db")
 def test_database_connection():
-    # Fetches rows from your user_account table to prove FastAPI can talk to Supabase
     response = supabase.table("user_account").select("user_id, username, role").execute()
     return {"connected": True, "users": response.data}
