@@ -13,7 +13,6 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:5173",  # Vite default
-        "http://127.0.0.1:5173",  # Vite loopback
         "http://localhost:3000",  # Create React App default
     ],
     allow_credentials=True,
