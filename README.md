@@ -1,3 +1,0 @@
-# PLOTS BACKEND
-
-test
